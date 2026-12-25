@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6faf7">
+  <title>黄瓜虫口密度监测</title>
+  <link rel="stylesheet" href="pest_v2.css">
+</head>
+<body>
+  <div class="bg-art" aria-hidden="true"></div>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C11 3.5 5 7.7 5 14a6.5 6.5 0 0 0 6.5 6.5c6.3 0 9-7 9-17z"/><path d="M4 21c3.4-5.3 7.5-8.6 13-11"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 4V2m8 2V2"/><circle cx="9" cy="9" r=".8"/><circle cx="14.5" cy="11.5" r=".8"/><circle cx="10.5" cy="15" r=".8"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m-4 4 4-4 4 4"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="m7 15 3.5-4 3 2.5L20 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8-.2 1.7 1.7 0 0 0-1 1.5v.2h-3.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.2l-.2.1L7 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H5.7v-3.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L7 7.6l1.7-2.9.2.1a1.7 1.7 0 0 0 1.8.2 1.7 1.7 0 0 0 1-1.5v-.2h3.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.2l.2-.1 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#top" aria-label="虫口密度监测首页">
+        <span class="brand-mark"><svg class="icon"><use href="#i-leaf"/></svg></span>
+        <span class="brand-copy"><strong>Plant Insight</strong><small>黄瓜虫情监测</small></span>
+      </a>
+      <div class="nav-title">监测工作台</div>
+      <nav class="side-nav" aria-label="页面导航">
+        <a class="nav-link active" href="#dashboard"><span class="nav-index">01</span><svg class="icon"><use href="#i-board"/></svg><span>虫口密度分析</span></a>
+        <a class="nav-link" href="#history"><span class="nav-index">02</span><svg class="icon"><use href="#i-chart"/></svg><span>历史趋势</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-crop"><span class="live-dot"></span><div><strong>黄瓜大棚</strong><small>本地演示环境</small></div></div>
+        <div class="version">密度监测工作台 <span>V2.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar glass">
+        <div><div class="eyebrow">CUCUMBER · PEST MONITORING</div><h1>虫口密度分析</h1></div>
+        <div class="top-actions">
+          <span class="live-pill"><i class="live-dot"></i>本地运行</span>
+          <span class="time-chip"><svg class="icon"><use href="#i-clock"/></svg><time id="clock">--:--:--</time></span>
+        </div>
+      </header>
+
+      <section class="hero glass" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="hero-kicker"><svg class="icon"><use href="#i-leaf"/></svg>黄瓜虫情 · 黄板监测</span>
+          <h2 id="hero-title">看见虫口变化，<br><em>把握田间节奏。</em></h2>
+          <p>上传黄板照片，记录烟粉虱诱集量，结合历史变化快速了解大棚虫口密度。</p>
+          <a class="hero-jump" href="#dashboard">开始本次分析 <span>↓</span></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-leaf leaf-one"><svg class="icon"><use href="#i-leaf"/></svg></div>
+          <div class="hero-leaf leaf-two"><svg class="icon"><use href="#i-leaf"/></svg></div>
+          <div class="hero-board"><span></span><span></span><span></span><span></span><i></i></div>
+          <div class="hero-float"><svg class="icon"><use href="#i-chart"/></svg><div><small>密度趋势</small><b>持续追踪</b></div></div>
+        </div>
+        <div class="hero-index"><span>FIELD MONITORING</span><b>01 / 02</b></div>
+      </section>
+
+      <section class="section-block" id="dashboard">
+        <div class="section-heading"><div><span class="section-kicker">01 · CURRENT MONITORING</span><h2>本次虫口分析</h2></div><button class="text-button" id="demo-settings" type="button"><svg class="icon"><use href="#i-settings"/></svg>演示数据设置</button></div>
+
+        <div class="work-grid">
+          <article class="panel upload-panel">
+            <div class="panel-heading"><div class="panel-icon teal"><svg class="icon"><use href="#i-upload"/></svg></div><div><h3>上传黄板照片</h3><p>选择照片或拖入此区域</p></div><span class="step-chip">STEP 01</span></div>
+            <div class="dropzone" id="board-card" tabindex="0" role="button" aria-label="选择黄板照片">
+              <input id="file-input" type="file" accept="image/*" hidden>
+              <div class="drop-empty" id="drop-empty"><span class="upload-art"><svg class="icon"><use href="#i-upload"/></svg></span><strong>点击选择黄板照片</strong><span>支持 JPG、PNG 等常见图片格式</span><small>也可以将照片拖放到此处</small></div>
+              <img id="board-preview" alt="黄板照片预览" hidden>
+              <div class="preview-label" id="preview-label" hidden><svg class="icon"><use href="#i-check"/></svg><span id="file-name">照片已就绪</span><button id="remove-photo" type="button" aria-label="移除照片">×</button></div>
+            </div>
+            <div class="upload-footer"><span class="privacy-note"><i></i>照片仅在本机预览</span><span id="upload-state">等待上传</span></div>
+          </article>
+
+          <article class="panel analysis-panel">
+            <div class="panel-heading"><div class="panel-icon mint"><svg class="icon"><use href="#i-spark"/></svg></div><div><h3>分析参数</h3><p>按黄板与诱集时长记录</p></div><span class="step-chip">STEP 02</span></div>
+            <div class="field-grid">
+              <label class="field"><span>黄板数量</span><div class="input-wrap"><input id="board-count" type="number" min="1" step="1" value="1"><small>块</small></div></label>
+              <label class="field"><span>诱集时长</span><div class="input-wrap"><input id="board-days" type="number" min="1" step="1" value="7"><small>天</small></div></label>
+            </div>
+            <div class="formula-note"><span class="formula-mark">ƒx</span><span>虫口密度 = 诱集总数 ÷ 黄板数量 ÷ 天数</span></div>
+            <button class="primary-button" id="analyze-btn" type="button" disabled><svg class="icon"><use href="#i-spark"/></svg><span>开始分析虫口密度</span><b>→</b></button>
+            <p class="analyze-hint" id="analyze-hint">请先上传一张黄板照片</p>
+          </article>
+        </div>
+
+        <div class="result-grid" id="result-grid" aria-live="polite">
+          <article class="panel density-card">
+            <div class="result-overline"><span>本次虫口密度</span><span class="result-status" id="result-status"><i></i>待分析</span></div>
+            <div class="density-reading"><strong id="density-value">—</strong><span>头 / 块 · 天</span></div>
+            <div class="density-foot"><span>黄板诱集总量 <b id="catch-count">—</b> 头</span><span id="density-time">等待结果</span></div>
+            <div class="density-progress"><span id="density-progress-fill"></span></div>
+            <div class="density-scale"><span>0</span><span>10</span><span>20</span><span>30 以上</span></div>
+          </article>
+          <article class="panel insight-card">
+            <div class="insight-top"><div class="panel-icon soft"><svg class="icon"><use href="#i-chart"/></svg></div><span>密度研判</span></div>
+            <strong class="level-value" id="level-value">等待分析</strong>
+            <p id="level-summary">上传黄板照片后开始本次虫口密度分析。</p>
+            <div class="change-line"><span>较上次变化</span><strong id="density-change">—</strong></div>
+          </article>
+          <article class="panel metric-card">
+            <span class="metric-label">上一次虫口密度</span><strong id="previous-density">—</strong><small>头 / 块 · 天</small><div class="metric-decoration">PREVIOUS</div>
+          </article>
+          <article class="panel metric-card">
+            <span class="metric-label">监测方式</span><strong class="metric-mode">黄板诱集</strong><small>烟粉虱 · 本地记录</small><div class="metric-decoration">METHOD</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block history-section" id="history">
+        <div class="section-heading"><div><span class="section-kicker">02 · DENSITY HISTORY</span><h2>虫口变化趋势</h2></div><span class="range-chip"><svg class="icon"><use href="#i-clock"/></svg>最近 5 次监测</span></div>
+        <article class="panel trend-panel">
+          <div class="trend-heading"><div><h3>虫口密度趋势</h3><p>单位：头 / 块 · 天</p></div><div class="trend-legend"><i></i>虫口密度</div></div>
+          <div class="chart-wrap"><svg id="density-chart" role="img" aria-label="虫口密度历史变化图" viewBox="0 0 900 260" preserveAspectRatio="none"></svg></div>
+          <div class="chart-labels" id="chart-labels"></div>
+          <div class="chart-summary"><div class="summary-dot"></div><span id="chart-summary">完成分析后，趋势将更新至本地记录。</span><span class="offline-note">数据保存在当前设备</span></div>
+        </article>
+      </section>
+
+      <footer class="page-footer"><span>Plant Insight · 黄瓜虫口密度监测</span><span>离线可用 · 本地数据</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="settings-mask" hidden>
+    <section class="settings-modal glass" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <header><div><span class="section-kicker">DEMO DATA</span><h2 id="settings-title">演示数据设置</h2></div><button id="close-settings" type="button" aria-label="关闭">×</button></header>
+      <p>当前页面使用预置演示计数，尚未连接图像识别模型。可调整演示数据用于展示界面。</p>
+      <div class="field-grid modal-fields">
+        <label class="field"><span>本次诱集总数</span><div class="input-wrap"><input id="demo-catch" type="number" min="0" step="1" value="128"><small>头</small></div></label>
+        <label class="field"><span>上一次诱集总数</span><div class="input-wrap"><input id="demo-prev" type="number" min="0" step="1" value="108"><small>头</small></div></label>
+      </div>
+      <div class="modal-actions"><button class="secondary-button" id="cancel-settings" type="button">取消</button><button class="primary-button" id="save-settings" type="button">保存设置</button></div>
+    </section>
+  </div>
+
+  <script src="pest_v2.js"></script>
+</body>
+</html>
