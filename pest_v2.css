@@ -128,7 +128,7 @@ button { color: inherit; }
 .drop-empty strong { color: #245169; font-size: 11px; }
 .drop-empty > span:not(.upload-art) { margin-top: 4px; color: #6e8999; font-size: 9px; }
 .drop-empty small { margin-top: 7px; color: #8ba0aa; font-size: 9px; }
-.dropzone img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 12px 12px 52px; }
+.dropzone img { position: absolute; left: 50%; top: calc(50% - 21px); display: block; width: auto; height: auto; max-width: calc(100% - 24px); max-height: calc(100% - 60px); object-fit: contain; object-position: center; transform: translate(-50%, -50%); padding: 0; }
 .dropzone.has-photo { border-style: solid; background: rgba(255,255,255,.55); }
 .preview-label { position: absolute; left: 9px; right: 9px; bottom: 9px; display: flex; align-items: center; gap: 6px; min-width: 0; padding: 7px 9px; border-radius: 10px; color: #087d72; background: rgba(255,255,255,.88); font-size: 10px; box-shadow: 0 4px 12px rgba(0,71,88,.08); }
 .preview-label .icon { width: 14px; height: 14px; }
