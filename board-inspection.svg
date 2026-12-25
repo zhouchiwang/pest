@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 154" fill="none">
+  <defs>
+    <linearGradient id="trap" x2="0.6" y2="1">
+      <stop stop-color="#FFE885"/><stop offset="1" stop-color="#F2BC39"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="0.8" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#D2F7EE"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2="1">
+      <stop stop-color="#98E3BA"/><stop offset="1" stop-color="#27AE96"/>
+    </linearGradient>
+    <g id="fly" stroke="#8E741B" stroke-width="1.4" stroke-linecap="round">
+      <path d="M0-2q-5 0-4 6Q0 4 0-2q5 0 4 6Q0 4 0-2" fill="#FFF5C2"/>
+      <path d="M0-2v5m0-5-2-2m2 2 2-2"/>
+    </g>
+  </defs>
+  <ellipse cx="108" cy="137" rx="83" ry="7" fill="#D9EFE9"/>
+  <path d="M29 87a66 66 0 0 1 75-67c28 4 33 19 53 26 23 7 36 25 32 47s-20 35-46 35H70C42 128 29 111 29 87Z" fill="#E0F6F1"/>
+  <g stroke="#5ACFB0" stroke-linecap="round" stroke-width="2.5">
+    <path d="M38 34v10m-5-5h10m134 13v8m-4-4h8"/>
+    <circle cx="150" cy="26" r="3" stroke="#86DCD0"/>
+  </g>
+  <g fill="url(#leaf)">
+    <path d="M64 126Q27 106 33 64q37 16 31 62Z"/>
+    <path d="M67 132Q20 134 10 99q39-4 57 33Z"/>
+    <path d="M153 120q8-42 50-47-9 40-50 47Z"/>
+  </g>
+  <path d="M43 85q12 21 21 42m-38-19q19 8 35 22m123-41-25 25" stroke="#EAFFF4" stroke-width="2" stroke-linecap="round"/>
+  <g transform="rotate(-9 97 85)">
+    <path d="M71 41 95 14q4-5 8 0l21 27" stroke="#3D8C80" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="58" y="34" width="81" height="100" rx="10" fill="#ECB743" stroke="#fff" stroke-width="4"/>
+    <rect x="59" y="34" width="78" height="97" rx="8" fill="url(#trap)"/>
+    <path d="M65 42v79" stroke="white" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <g fill="#FFF6D1" stroke="#D3A345" stroke-width="2">
+      <circle cx="74" cy="44" r="3"/><circle cx="122" cy="44" r="3"/>
+    </g>
+    <use href="#fly" transform="translate(83 65) rotate(-15)"/>
+    <use href="#fly" transform="translate(107 54) rotate(21) scale(.75)"/>
+    <use href="#fly" transform="translate(78 89) rotate(25) scale(.7)"/>
+    <use href="#fly" transform="translate(93 108) rotate(-30)"/>
+    <use href="#fly" transform="translate(116 118) rotate(25) scale(.6)"/>
+  </g>
+  <path d="m156 107 26 26" stroke="#116F69" stroke-width="13" stroke-linecap="round"/>
+  <path d="m166 114 15 15" stroke="#32B39C" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="135" cy="86" r="34" fill="url(#glass)" stroke="#078F81" stroke-width="7"/>
+  <path d="M111 82q2-14 18-20" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <g stroke="#1A8277" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M135 82q-14-3-16 16 15 0 16-16 14-3 16 16-15 0-16-16Z" fill="white"/>
+    <path d="M135 79v17m0-16-5-7m5 7 5-7"/>
+    <circle cx="135" cy="80" r="2.5" fill="#1A8277"/>
+  </g>
+</svg>
