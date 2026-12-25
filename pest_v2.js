@@ -5,13 +5,7 @@ const HISTORY_KEY = 'plant-insight-pest-density-v2';
 const defaults = {
   catchCount: 128,
   previousCatch: 108,
-  history: [
-    { label: '第 1 次', value: 6.8 },
-    { label: '第 2 次', value: 8.2 },
-    { label: '第 3 次', value: 10.1 },
-    { label: '第 4 次', value: 15.4 },
-    { label: '第 5 次', value: 18.3 }
-  ]
+  history: makeSampleHistory()
 };
 
 let settings = readSettings();
@@ -24,9 +18,7 @@ function readSettings() {
     return {
       catchCount: validNumber(saved?.catchCount) ? saved.catchCount : defaults.catchCount,
       previousCatch: validNumber(saved?.previousCatch) ? saved.previousCatch : defaults.previousCatch,
-      history: Array.isArray(saved?.history) && saved.history.length
-        ? saved.history.slice(-8).filter(point => validNumber(point.value) && typeof point.label === 'string')
-        : [...defaults.history]
+      history: normalizeHistory(saved?.history)
     };
   } catch {
     return { ...defaults, history: [...defaults.history] };
@@ -34,6 +26,34 @@ function readSettings() {
 }
 
 function validNumber(value) { return Number.isFinite(Number(value)) && Number(value) >= 0; }
+
+function dateLabel(offsetDays) {
+  const date = new Date();
+  date.setDate(date.getDate() + offsetDays);
+  return `${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`;
+}
+
+function makeSampleHistory() {
+  const values = [8.6, 8.1, 9.8, 9.2, 11.4, 10.8, 13.7, 15.4];
+  return values.map((value, index) => ({ label: dateLabel(index - values.length), value }));
+}
+
+function normalizeHistory(history) {
+  const clean = Array.isArray(history)
+    ? history.filter(point => validNumber(point?.value) && typeof point?.label === 'string')
+      .map(point => ({ label: point.label, value: Number(point.value) }))
+    : [];
+  const merged = [];
+  for (const point of clean) {
+    const existingIndex = merged.findIndex(item => item.label === point.label);
+    if (existingIndex < 0) merged.push(point);
+    else merged[existingIndex] = point;
+  }
+  if (merged.length >= 5) return merged.slice(-8);
+  const labels = new Set(merged.map(point => point.label));
+  const sample = makeSampleHistory().filter(point => !labels.has(point.label));
+  return [...sample.slice(-(5 - merged.length)), ...merged].slice(-8);
+}
 
 function saveSettings() {
   try { localStorage.setItem(HISTORY_KEY, JSON.stringify(settings)); }
@@ -112,7 +132,10 @@ function analyze() {
     const trend = delta > .05 ? '较上次升高' : delta < -.05 ? '较上次降低' : '与上次接近';
     const now = new Date();
     const labelText = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-    settings.history = [...settings.history, { label: labelText, value: Number(rounded(currentDensity)) }].slice(-8);
+    const currentPoint = { label: labelText, value: Number(rounded(currentDensity)) };
+    const sameDayIndex = settings.history.findIndex(point => point.label === labelText);
+    if (sameDayIndex >= 0) settings.history[sameDayIndex] = currentPoint;
+    else settings.history = [...settings.history, currentPoint].slice(-8);
     saveSettings();
 
     $('#density-value').textContent = rounded(currentDensity);
