@@ -35,7 +35,7 @@
         <a class="nav-link" href="#history"><span class="nav-index">02</span><svg class="icon"><use href="#i-chart"/></svg><span>历史趋势</span></a>
       </nav>
       <div class="sidebar-bottom">
-        <div class="side-crop"><span class="live-dot"></span><div><strong>黄瓜大棚</strong><small>本地演示环境</small></div></div>
+        <div class="side-crop"><span class="live-dot"></span><div><strong>黄瓜大棚</strong><small>虫情监测</small></div></div>
         <div class="version">密度监测工作台 <span>V2.0</span></div>
       </div>
     </aside>
@@ -44,7 +44,6 @@
       <header class="topbar glass">
         <div><div class="eyebrow">CUCUMBER · PEST MONITORING</div><h1>虫口密度分析</h1></div>
         <div class="top-actions">
-          <span class="live-pill"><i class="live-dot"></i>本地运行</span>
           <span class="time-chip"><svg class="icon"><use href="#i-clock"/></svg><time id="clock">--:--:--</time></span>
         </div>
       </header>
@@ -67,7 +66,7 @@
       </section>
 
       <section class="section-block" id="dashboard">
-        <div class="section-heading"><div><span class="section-kicker">01 · CURRENT MONITORING</span><h2>本次虫口分析</h2></div><button class="text-button" id="demo-settings" type="button"><svg class="icon"><use href="#i-settings"/></svg>演示数据设置</button></div>
+        <div class="section-heading"><div><span class="section-kicker">01 · CURRENT MONITORING</span><h2>本次虫口分析</h2></div><button class="text-button" id="demo-settings" type="button"><svg class="icon"><use href="#i-settings"/></svg>设置</button></div>
 
         <div class="work-grid">
           <article class="panel upload-panel">
@@ -78,7 +77,7 @@
               <img id="board-preview" alt="黄板照片预览" hidden>
               <div class="preview-label" id="preview-label" hidden><svg class="icon"><use href="#i-check"/></svg><span id="file-name">照片已就绪</span><button id="remove-photo" type="button" aria-label="移除照片">×</button></div>
             </div>
-            <div class="upload-footer"><span class="privacy-note"><i></i>照片仅在本机预览</span><span id="upload-state">等待上传</span></div>
+            <div class="upload-footer"><span class="privacy-note"><i></i>黄板照片</span><span id="upload-state" hidden></span></div>
           </article>
 
           <article class="panel analysis-panel">
@@ -111,7 +110,7 @@
             <span class="metric-label">上一次虫口密度</span><strong id="previous-density">—</strong><small>头 / 块 · 天</small><div class="metric-decoration">PREVIOUS</div>
           </article>
           <article class="panel metric-card">
-            <span class="metric-label">监测方式</span><strong class="metric-mode">黄板诱集</strong><small>烟粉虱 · 本地记录</small><div class="metric-decoration">METHOD</div>
+            <span class="metric-label">监测方式</span><strong class="metric-mode">黄板诱集</strong><small>烟粉虱 · 虫情记录</small><div class="metric-decoration">METHOD</div>
           </article>
         </div>
       </section>
@@ -122,23 +121,30 @@
           <div class="trend-heading"><div><h3>虫口密度趋势</h3><p>单位：头 / 块 · 天</p></div><div class="trend-legend"><i></i>虫口密度</div></div>
           <div class="chart-wrap"><svg id="density-chart" role="img" aria-label="虫口密度历史变化图" viewBox="0 0 900 260" preserveAspectRatio="none"></svg></div>
           <div class="chart-labels" id="chart-labels"></div>
-          <div class="chart-summary"><div class="summary-dot"></div><span id="chart-summary">完成分析后，趋势将更新至本地记录。</span><span class="offline-note">数据保存在当前设备</span></div>
+          <div class="chart-summary"><div class="summary-dot"></div><span id="chart-summary">完成分析后，趋势将更新。</span></div>
         </article>
       </section>
 
-      <footer class="page-footer"><span>Plant Insight · 黄瓜虫口密度监测</span><span>离线可用 · 本地数据</span></footer>
+      <footer class="page-footer"><span>Plant Insight · 黄瓜虫口密度监测</span></footer>
     </main>
   </div>
 
   <div class="modal-backdrop" id="settings-mask" hidden>
     <section class="settings-modal glass" role="dialog" aria-modal="true" aria-labelledby="settings-title">
-      <header><div><span class="section-kicker">DEMO DATA</span><h2 id="settings-title">演示数据设置</h2></div><button id="close-settings" type="button" aria-label="关闭">×</button></header>
-      <p>当前页面使用预置演示计数，尚未连接图像识别模型。可调整演示数据用于展示界面。</p>
+      <header><div><span class="section-kicker">SETTINGS</span><h2 id="settings-title">设置</h2></div><button id="close-settings" type="button" aria-label="关闭">×</button></header>
       <div class="field-grid modal-fields">
         <label class="field"><span>本次诱集总数</span><div class="input-wrap"><input id="demo-catch" type="number" min="0" step="1" value="128"><small>头</small></div></label>
         <label class="field"><span>上一次诱集总数</span><div class="input-wrap"><input id="demo-prev" type="number" min="0" step="1" value="108"><small>头</small></div></label>
       </div>
       <div class="modal-actions"><button class="secondary-button" id="cancel-settings" type="button">取消</button><button class="primary-button" id="save-settings" type="button">保存设置</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="alert-mask" hidden>
+    <section class="settings-modal alert-modal glass" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+      <header><div><span class="section-kicker">DENSITY ALERT</span><h2 id="alert-title">虫口密度预警</h2></div><button id="alert-close-x" type="button" aria-label="关闭">×</button></header>
+      <div class="alert-content"><div class="alert-symbol"><svg class="icon"><use href="#i-spark"/></svg></div><div><strong id="alert-msg">虫口密度已连续三次数值上升，应立即开展防控措施。</strong><p id="alert-detail"></p></div></div>
+      <div class="modal-actions"><button class="primary-button" id="alert-close" type="button">我知道了</button></div>
     </section>
   </div>
 

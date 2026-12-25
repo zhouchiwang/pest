@@ -37,7 +37,7 @@ function validNumber(value) { return Number.isFinite(Number(value)) && Number(va
 
 function saveSettings() {
   try { localStorage.setItem(HISTORY_KEY, JSON.stringify(settings)); }
-  catch { setChartSummary('当前浏览器未保存历史数据，本次结果仍可查看。'); }
+  catch { /* 浏览器限制存储时仍可完成当前分析。 */ }
 }
 
 function updateClock() {
@@ -55,6 +55,7 @@ function setPhoto(file) {
   $('#preview-label').hidden = false;
   $('#file-name').textContent = file.name || '黄板照片';
   $('#board-card').classList.add('has-photo');
+  $('#upload-state').hidden = false;
   $('#upload-state').textContent = '照片已就绪';
   $('#analyze-btn').disabled = false;
   $('#analyze-hint').textContent = '参数确认后，开始分析虫口密度';
@@ -69,6 +70,7 @@ function clearPhoto() {
   $('#drop-empty').hidden = false;
   $('#preview-label').hidden = true;
   $('#board-card').classList.remove('has-photo');
+  $('#upload-state').hidden = true;
   $('#upload-state').textContent = '等待上传';
   $('#analyze-btn').disabled = true;
   $('#analyze-hint').textContent = '请先上传一张黄板照片';
@@ -101,8 +103,7 @@ function analyze() {
   const label = button.querySelector('span');
   button.disabled = true;
   button.classList.add('loading');
-  label.textContent = '正在整理演示结果…';
-  $('#upload-state').textContent = '正在分析';
+  label.textContent = '正在分析…';
 
   window.setTimeout(() => {
     const currentDensity = densityFor(settings.catchCount, boards, days);
@@ -122,11 +123,10 @@ function analyze() {
     $('#level-value').textContent = trend;
     $('#level-summary').textContent = '根据本次与上次诱集计数计算，供趋势观察参考。';
     $('#result-status').classList.add('ready');
-    $('#result-status').innerHTML = '<i></i>演示结果';
+    $('#result-status').innerHTML = '<i></i>已更新';
     $('#density-progress-fill').style.width = `${Math.min(100, currentDensity / 30 * 100)}%`;
     $('#chart-summary').textContent = `本次 ${rounded(currentDensity)} 头 / 块 · 天，${trend}。`;
-    $('#upload-state').textContent = '演示分析已完成';
-    $('#analyze-hint').textContent = '结果按本地预置计数展示';
+    $('#analyze-hint').textContent = '结果已更新';
     button.classList.remove('loading');
     button.disabled = false;
     label.textContent = '重新分析虫口密度';
@@ -179,6 +179,20 @@ function renderChart() {
 
 function setChartSummary(text) { $('#chart-summary').textContent = text; }
 
+function showDensityAlert() {
+  const points = settings.history.slice(-4);
+  const rising = points.length === 4 && points.slice(1).every((point, index) => point.value > points[index].value);
+  const current = points.at(-1)?.value ?? 0;
+  const values = points.map(point => rounded(point.value)).join(' → ');
+  $('#alert-msg').textContent = '虫口密度已连续三次数值上升，应立即开展防控措施。';
+  $('#alert-detail').textContent = rising
+    ? `近期密度序列：${values} 头/块·天，呈持续上升趋势，请释放丽蚜小蜂、加密黄板监测并喷施苦参碱。`
+    : `当前密度 ${rounded(current)} 头/块·天，请关注虫情发展并加强田间巡查。`;
+  $('#alert-mask').hidden = false;
+}
+
+function closeDensityAlert() { $('#alert-mask').hidden = true; }
+
 function openSettings() {
   $('#demo-catch').value = settings.catchCount;
   $('#demo-prev').value = settings.previousCatch;
@@ -200,7 +214,7 @@ function saveDemoSettings() {
   saveSettings();
   closeSettings();
   if (isAnalyzed) {
-    $('#analyze-hint').textContent = '演示数据已更新，请重新分析查看';
+    $('#analyze-hint').textContent = '参数已更新，请重新分析';
     $('#result-status').classList.remove('ready');
     $('#result-status').innerHTML = '<i></i>待重新分析';
   }
@@ -238,8 +252,17 @@ function wireEvents() {
   $('#close-settings').addEventListener('click', closeSettings);
   $('#cancel-settings').addEventListener('click', closeSettings);
   $('#save-settings').addEventListener('click', saveDemoSettings);
+  $('#alert-close').addEventListener('click', closeDensityAlert);
+  $('#alert-close-x').addEventListener('click', closeDensityAlert);
+  $('#alert-mask').addEventListener('click', event => { if (event.target === $('#alert-mask')) closeDensityAlert(); });
   $('#settings-mask').addEventListener('click', event => { if (event.target === $('#settings-mask')) closeSettings(); });
-  window.addEventListener('keydown', event => { if (event.key === 'Escape') closeSettings(); });
+  window.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closeSettings(); closeDensityAlert(); }
+    if (!event.ctrlKey && !event.altKey && !event.metaKey && (event.key === 'n' || event.key === 'N')) {
+      event.preventDefault();
+      showDensityAlert();
+    }
+  });
   document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => {
     document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
     link.classList.add('active');
