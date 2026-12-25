@@ -43,8 +43,9 @@ function normalizeHistory(history) {
     ? history.filter(point => validNumber(point?.value) && typeof point?.label === 'string')
       .map(point => ({ label: point.label, value: Number(point.value) }))
     : [];
+  const dated = clean.filter(point => !/^第\s*\d+\s*次$/.test(point.label.trim()));
   const merged = [];
-  for (const point of clean) {
+  for (const point of dated) {
     const existingIndex = merged.findIndex(item => item.label === point.label);
     if (existingIndex < 0) merged.push(point);
     else merged[existingIndex] = point;
